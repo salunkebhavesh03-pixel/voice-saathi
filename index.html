@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Saathi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #172b4d;
+    }
+    header {
+      background: #155eef;
+      color: white;
+      padding: 22px 7%;
+    }
+    header h1 { margin: 0; font-size: 26px; }
+    header p { margin: 7px 0 0; }
+    main {
+      max-width: 760px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+    .card {
+      background: white;
+      padding: 26px;
+      border-radius: 16px;
+      box-shadow: 0 5px 22px #1b3a6b12;
+      margin-bottom: 20px;
+    }
+    h2 { margin-top: 0; }
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 18px 0 8px;
+    }
+    select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font: inherit;
+      background: white;
+    }
+    textarea { min-height: 105px; resize: vertical; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 18px;
+      margin: 10px 7px 0 0;
+      background: #155eef;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.secondary { background: #e8efff; color: #155eef; }
+    button:hover { opacity: .9; }
+    #result {
+      background: #f3f6fb;
+      padding: 15px;
+      border-radius: 9px;
+      min-height: 65px;
+      white-space: pre-wrap;
+    }
+    .note { color: #64748b; font-size: 13px; }
+    footer { text-align: center; padding: 25px; color: #64748b; }
+    @media(max-width: 600px) {
+      main { margin: 20px auto; }
+      .card { padding: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎙️ Voice Saathi</h1>
+    <p>Your voice-first assistant for everyday forms</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Welcome to Voice Saathi</h2>
+      <p>Understand form questions and prepare your answers in simple language.</p>
+
+      <label for="language">Choose your language</label>
+      <select id="language">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="gu">Gujarati</option>
+      </select>
+
+      <label for="question">Enter a form question</label>
+      <textarea id="question" placeholder="Example: Why do you want this job?"></textarea>
+
+      <button type="button" onclick="startVoice()">🎤 Speak Question</button>
+      <button type="button" class="secondary" onclick="explainQuestion()">Explain Question</button>
+      <p id="status" class="note">You can type or speak your question.</p>
+    </section>
+
+    <section class="card">
+      <h2>Simple Explanation</h2>
+      <div id="explanation">Your explanation will appear here.</div>
+    </section>
+
+    <section class="card">
+      <h2>Prepare Your Answer</h2>
+      <label for="answer">Tell us your answer in your own words</label>
+      <textarea id="answer" placeholder="Write your own details here..."></textarea>
+      <button type="button" onclick="prepareAnswer()">Improve My Answer</button>
+
+      <label>Suggested Answer</label>
+      <div id="result">Your improved answer will appear here.</div>
+      <button type="button" class="secondary" onclick="copyAnswer()">Copy Answer</button>
+      <p class="note">Always review your answer before using it. Voice Saathi does not add personal details you have not provided.</p>
+    </section>
+  </main>
+
+  <footer>Made with ❤️ for everyday access in India</footer>
+
+  <script>
+    const translations = {
+      en: {
+        empty: "Please enter a question first.",
+        explain: "This question is asking you to share information about yourself. Think about what the form wants to know and answer honestly.",
+        ready: "Listening... Please speak now.",
+        unsupported: "Voice input is not supported in this browser. Please type your question.",
+        error: "Sorry, voice input could not be completed. Please try again or type your question.",
+        answer: "Please write your own answer first.",
+        improved: "Your answer is ready. Please review it before using it.",
+        copied: "Answer copied!",
+        copyError: "Please select and copy the answer manually."
+      },
+      hi: {
+        empty: "कृपया पहले सवाल लिखें।",
+        explain: "यह सवाल आपसे अपने बारे में जानकारी देने के लिए कह रहा है। ईमानदारी से जवाब दें।",
+        ready: "सुन रहा है... अब बोलिए।",
+        unsupported: "इस ब्राउज़र में voice input उपलब्ध नहीं है। कृपया टाइप करें।",
+        error: "आवाज़ समझ नहीं आई। कृपया दोबारा कोशिश करें या टाइप करें।",
+        answer: "कृपया पहले अपना जवाब लिखें।",
+        improved: "आपका जवाब तैयार है। इस्तेमाल करने से पहले जाँच लें।",
+        copied: "जवाब कॉपी हो गया!",
+        copyError: "कृपया जवाब को मैन्युअल रूप से कॉपी करें।"
+      },
+      gu: {
+        empty: "કૃપા કરીને પહેલા પ્રશ્ન લખો.",
+        explain: "આ પ્રશ્ન તમને તમારા વિશે માહિતી આપવા કહે છે. સાચો જવાબ આપો.",
+        ready: "સાંભળી રહ્યું છે... હવે બોલો.",
+        unsupported: "આ બ્રાઉઝરમાં voice input ઉપલબ્ધ નથી. કૃપા કરીને લખો.",
+        error: "અવાજ સમજી શકાયો નથી. ફરી પ્રયાસ કરો અથવા લખો.",
+        answer: "કૃપા કરીને પહેલા તમારો જવાબ લખો.",
+        improved: "તમારો જવાબ તૈયાર છે. ઉપયોગ કરતા પહેલા તપાસો.",
+        copied: "જવાબ કોપી થયો!",
+        copyError: "કૃપા કરીને જવાબ જાતે કોપી કરો."
+      }
+    };
+
+    function currentLanguage() {
+      return translations[document.getElementById("language").value];
+    }
+
+    function explainQuestion() {
+      const question = document.getElementById("question").value.trim();
+      if (!question) {
+        document.getElementById("explanation").textContent = currentLanguage().empty;
+        return;
+      }
+      document.getElementById("explanation").textContent = currentLanguage().explain;
+    }
+
+    function startVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        document.getElementById("status").textContent = currentLanguage().unsupported;
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = { en: "en-IN", hi: "hi-IN", gu: "gu-IN" }[
+        document.getElementById("language").value
+      ];
+      recognition.onstart = () => {
+        document.getElementById("status").textContent = currentLanguage().ready;
+      };
+      recognition.onresult = event => {
+        document.getElementById("question").value = event.results[0][0].transcript;
+        document.getElementById("status").textContent = "Voice captured successfully.";
+        explainQuestion();
+      };
+      recognition.onerror = () => {
+        document.getElementById("status").textContent = currentLanguage().error;
+      };
+      recognition.start();
+    }
+
+    function prepareAnswer() {
+      const answer = document.getElementById("answer").value.trim();
+      const result = document.getElementById("result");
+      if (!answer) {
+        result.textContent = currentLanguage().answer;
+        return;
+      }
+      result.textContent = answer.charAt(0).toUpperCase() + answer.slice(1);
+      document.getElementById("status").textContent = currentLanguage().improved;
+    }
+
+    async function copyAnswer() {
+      const text = document.getElementById("result").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("status").textContent = currentLanguage().copied;
+      } catch (error) {
+        document.getElementById("status").textContent = currentLanguage().copyError;
+      }
+    }
+  </script>
+</body>
+</html>
