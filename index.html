@@ -4,216 +4,662 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Voice Saathi</title>
+  <meta name="description" content="Voice Saathi helps people understand everyday forms using voice and simple language.">
+  <title>Voice Saathi | Everyday Forms Made Easy</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f3f6fb;
       color: #172b4d;
+      line-height: 1.6;
     }
+
     header {
-      background: #155eef;
+      background: linear-gradient(120deg, #155eef, #0f3fa8);
       color: white;
-      padding: 22px 7%;
+      padding: 25px 7%;
     }
-    header h1 { margin: 0; font-size: 26px; }
-    header p { margin: 7px 0 0; }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 30px 15px 10px;
+    }
+
+    .hero h2 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #64748b;
+      margin-top: 0;
+    }
+
     main {
-      max-width: 760px;
-      margin: 35px auto;
+      max-width: 850px;
+      margin: 25px auto;
       padding: 0 18px;
     }
+
     .card {
       background: white;
       padding: 26px;
       border-radius: 16px;
       box-shadow: 0 5px 22px #1b3a6b12;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-    h2 { margin-top: 0; }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 21px;
+    }
+
+    .step {
+      color: #155eef;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
     label {
       display: block;
       font-weight: bold;
       margin: 18px 0 8px;
     }
-    select, textarea {
+
+    select,
+    textarea {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: 1px solid #cbd5e1;
       border-radius: 9px;
       font: inherit;
       background: white;
+      color: #172b4d;
     }
-    textarea { min-height: 105px; resize: vertical; }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #93b4ff;
+      border-color: #155eef;
+    }
+
     button {
       border: 0;
       border-radius: 9px;
-      padding: 13px 18px;
+      padding: 13px 19px;
       margin: 10px 7px 0 0;
       background: #155eef;
       color: white;
       font-weight: bold;
+      font-size: 14px;
       cursor: pointer;
+      transition: 0.2s;
     }
-    button.secondary { background: #e8efff; color: #155eef; }
-    button:hover { opacity: .9; }
-    #result {
+
+    button:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      background: #e8efff;
+      color: #155eef;
+    }
+
+    button.success {
+      background: #15803d;
+    }
+
+    .output {
       background: #f3f6fb;
-      padding: 15px;
-      border-radius: 9px;
-      min-height: 65px;
+      border: 1px solid #e2e8f0;
+      padding: 17px;
+      border-radius: 10px;
+      min-height: 75px;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
-    .note { color: #64748b; font-size: 13px; }
-    footer { text-align: center; padding: 25px; color: #64748b; }
+
+    .note {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .status {
+      color: #155eef;
+      font-size: 13px;
+      min-height: 20px;
+    }
+
+    .tips {
+      background: #eff6ff;
+      border-left: 4px solid #155eef;
+      border-radius: 7px;
+      padding: 14px;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .language-tag {
+      display: inline-block;
+      background: #e8efff;
+      color: #155eef;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .counter {
+      text-align: right;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
     @media(max-width: 600px) {
-      main { margin: 20px auto; }
-      .card { padding: 19px; }
+      header {
+        padding: 20px;
+      }
+
+      header h1 {
+        font-size: 25px;
+      }
+
+      .hero h2 {
+        font-size: 23px;
+      }
+
+      main {
+        margin: 15px auto;
+      }
+
+      .card {
+        padding: 19px;
+      }
+
+      button {
+        width: 100%;
+        margin: 7px 0;
+      }
     }
   </style>
 </head>
+
 <body>
+
   <header>
     <h1>🎙️ Voice Saathi</h1>
     <p>Your voice-first assistant for everyday forms</p>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>Welcome to Voice Saathi</h2>
-      <p>Understand form questions and prepare your answers in simple language.</p>
+  <section class="hero">
+    <h2>Forms Made Simple for Everyone</h2>
+    <p>Speak, understand and prepare your answers with confidence.</p>
+  </section>
 
-      <label for="language">Choose your language</label>
+  <main>
+
+    <section class="card">
+      <span class="step">Step 01</span>
+      <h2>Choose Your Language</h2>
+      <p>Select the language you are comfortable with.</p>
+
+      <label for="language">Your language</label>
       <select id="language">
         <option value="en">English</option>
         <option value="hi">Hindi</option>
         <option value="gu">Gujarati</option>
       </select>
-
-      <label for="question">Enter a form question</label>
-      <textarea id="question" placeholder="Example: Why do you want this job?"></textarea>
-
-      <button type="button" onclick="startVoice()">🎤 Speak Question</button>
-      <button type="button" class="secondary" onclick="explainQuestion()">Explain Question</button>
-      <p id="status" class="note">You can type or speak your question.</p>
     </section>
 
     <section class="card">
+      <span class="step">Step 02</span>
+      <h2>Understand the Form Question</h2>
+      <p>Type a question or use your voice.</p>
+
+      <label for="question">Enter your form question</label>
+      <textarea id="question" maxlength="500"
+        placeholder="Example: Why do you want this job?"></textarea>
+      <div class="counter" id="questionCounter">0 / 500</div>
+
+      <div class="actions">
+        <button type="button" onclick="startVoice()">
+          🎤 Speak Question
+        </button>
+        <button type="button" class="secondary"
+          onclick="explainQuestion()">
+          Explain Question
+        </button>
+      </div>
+
+      <p class="status" id="status">
+        You can type or speak your question.
+      </p>
+    </section>
+
+    <section class="card">
+      <span class="step">Step 03</span>
       <h2>Simple Explanation</h2>
-      <div id="explanation">Your explanation will appear here.</div>
+      <span class="language-tag" id="explanationLanguage">
+        English
+      </span>
+      <div class="output" id="explanation" aria-live="polite">
+        Your explanation will appear here.
+      </div>
+
+      <div class="tips">
+        💡 Tip: Read the explanation carefully before preparing your answer.
+      </div>
     </section>
 
     <section class="card">
+      <span class="step">Step 04</span>
       <h2>Prepare Your Answer</h2>
-      <label for="answer">Tell us your answer in your own words</label>
-      <textarea id="answer" placeholder="Write your own details here..."></textarea>
-      <button type="button" onclick="prepareAnswer()">Improve My Answer</button>
+      <p>Write your thoughts in your own words. You do not need perfect English.</p>
+
+      <label for="answer">Your answer</label>
+      <textarea id="answer" maxlength="1500"
+        placeholder="Write your own details here..."></textarea>
+      <div class="counter" id="answerCounter">0 / 1500</div>
+
+      <button type="button" onclick="prepareAnswer()">
+        ✨ Improve My Answer
+      </button>
 
       <label>Suggested Answer</label>
-      <div id="result">Your improved answer will appear here.</div>
-      <button type="button" class="secondary" onclick="copyAnswer()">Copy Answer</button>
-      <p class="note">Always review your answer before using it. Voice Saathi does not add personal details you have not provided.</p>
+      <div class="output" id="result" aria-live="polite">
+        Your improved answer will appear here.
+      </div>
+
+      <div class="actions">
+        <button type="button" class="secondary"
+          onclick="copyAnswer()">
+          📋 Copy Answer
+        </button>
+        <button type="button" class="secondary"
+          onclick="resetAnswer()">
+          Clear Answer
+        </button>
+      </div>
+
+      <p class="note">
+        Always review your answer. Voice Saathi does not invent personal details.
+      </p>
     </section>
+
+    <section class="card">
+      <h2>About Voice Saathi</h2>
+      <p>
+        Voice Saathi is designed to make everyday forms easier for people
+        who find typing or understanding formal language difficult.
+      </p>
+      <p>
+        It supports English, Hindi and Gujarati language selection
+        and provides simple explanations for common form questions.
+      </p>
+      <div class="tips">
+        Our goal: Make digital forms easier and more accessible for everyone.
+      </div>
+    </section>
+
   </main>
 
-  <footer>Made with ❤️ for everyday access in India</footer>
+  <footer>
+    Made with ❤️ for everyday access in India
+    <p>Voice Saathi | Simple. Helpful. Accessible.</p>
+  </footer>
 
   <script>
     const translations = {
       en: {
         empty: "Please enter a question first.",
-        explain: "This question is asking you to share information about yourself. Think about what the form wants to know and answer honestly.",
-        ready: "Listening... Please speak now.",
+        generic: "This question asks you to provide an honest answer based on your own experience and details.",
+        job: "The form wants to know why you are interested in this job. Explain what attracts you to the role, what skills you can offer and what you hope to learn.",
+        strength: "The form wants to know about your strongest qualities. Mention your real skills, positive qualities and a short example if possible.",
+        weakness: "The form wants to know an area where you want to improve. Be honest and explain what steps you are taking to improve.",
+        education: "The form is asking about your education. Mention your qualification, college or institution and any relevant academic details.",
+        experience: "The form wants information about your previous work or practical experience. Mention your actual role, responsibilities and relevant work.",
+        salary: "The form is asking about your salary expectations. Provide an amount or range that is suitable for you.",
+        location: "The form wants to know where you currently live or where you are willing to work. Enter accurate location details.",
+        goals: "The form wants to understand your future goals. Explain what you want to achieve and how this opportunity connects to those goals.",
+        introduce: "The form wants you to introduce yourself. Share your education, relevant skills, interests and a few details about yourself.",
+        emptyAnswer: "Please write your own answer first.",
+        improved: "Your answer has been formatted. Please review it before using it.",
+        copied: "Answer copied successfully!",
+        copyError: "Please select and copy your answer manually.",
+        listening: "Listening... Please speak now.",
         unsupported: "Voice input is not supported in this browser. Please type your question.",
-        error: "Sorry, voice input could not be completed. Please try again or type your question.",
-        answer: "Please write your own answer first.",
-        improved: "Your answer is ready. Please review it before using it.",
-        copied: "Answer copied!",
-        copyError: "Please select and copy the answer manually."
+        error: "Voice input could not be completed. Please try again or type your question.",
+        noResult: "Please prepare your answer first.",
+        languageName: "English"
       },
+
       hi: {
         empty: "कृपया पहले सवाल लिखें।",
-        explain: "यह सवाल आपसे अपने बारे में जानकारी देने के लिए कह रहा है। ईमानदारी से जवाब दें।",
-        ready: "सुन रहा है... अब बोलिए।",
-        unsupported: "इस ब्राउज़र में voice input उपलब्ध नहीं है। कृपया टाइप करें।",
-        error: "आवाज़ समझ नहीं आई। कृपया दोबारा कोशिश करें या टाइप करें।",
-        answer: "कृपया पहले अपना जवाब लिखें।",
-        improved: "आपका जवाब तैयार है। इस्तेमाल करने से पहले जाँच लें।",
+        generic: "यह सवाल आपसे अपने अनुभव और जानकारी के आधार पर सही जवाब देने के लिए कह रहा है।",
+        job: "यह सवाल जानना चाहता है कि आप इस नौकरी में क्यों रुचि रखते हैं। अपनी रुचि, असली कौशल और इस नौकरी से आप क्या सीखना चाहते हैं, बताएं।",
+        strength: "यह सवाल आपकी अच्छी खूबियों और कौशल के बारे में पूछ रहा है। अपनी असली खूबियां और एक छोटा उदाहरण बताएं।",
+        weakness: "यह सवाल आपकी किसी ऐसी चीज़ के बारे में पूछ रहा है जिसमें आप सुधार करना चाहते हैं। ईमानदारी से बताएं और सुधार के लिए उठाए गए कदम बताएं।",
+        education: "यह सवाल आपकी पढ़ाई के बारे में जानकारी मांग रहा है। अपनी डिग्री, कॉलेज और पढ़ाई से जुड़ी जानकारी दें।",
+        experience: "यह सवाल आपके पिछले काम या अनुभव के बारे में पूछ रहा है। अपनी वास्तविक भूमिका और जिम्मेदारियां बताएं।",
+        salary: "यह सवाल आपकी वेतन की उम्मीद के बारे में पूछ रहा है। अपनी उचित वेतन राशि या रेंज बताएं।",
+        location: "यह सवाल आपके वर्तमान स्थान या काम करने की जगह के बारे में पूछ रहा है। सही जानकारी दें।",
+        goals: "यह सवाल आपके भविष्य के लक्ष्यों के बारे में पूछ रहा है। बताएं कि आप क्या हासिल करना चाहते हैं।",
+        introduce: "यह सवाल आपसे अपना परिचय देने के लिए कह रहा है। अपनी पढ़ाई, कौशल और रुचियों के बारे में बताएं।",
+        emptyAnswer: "कृपया पहले अपना जवाब लिखें।",
+        improved: "आपका जवाब व्यवस्थित कर दिया गया है। इस्तेमाल करने से पहले जांच लें।",
         copied: "जवाब कॉपी हो गया!",
-        copyError: "कृपया जवाब को मैन्युअल रूप से कॉपी करें।"
+        copyError: "कृपया जवाब को मैन्युअल रूप से कॉपी करें।",
+        listening: "सुन रहा है... अब बोलिए।",
+        unsupported: "इस ब्राउज़र में voice input उपलब्ध नहीं है। कृपया टाइप करें।",
+        error: "आवाज़ समझ नहीं आई। दोबारा कोशिश करें या टाइप करें।",
+        noResult: "कृपया पहले अपना जवाब तैयार करें।",
+        languageName: "हिंदी"
       },
+
       gu: {
         empty: "કૃપા કરીને પહેલા પ્રશ્ન લખો.",
-        explain: "આ પ્રશ્ન તમને તમારા વિશે માહિતી આપવા કહે છે. સાચો જવાબ આપો.",
-        ready: "સાંભળી રહ્યું છે... હવે બોલો.",
+        generic: "આ પ્રશ્ન તમને તમારા અનુભવ અને માહિતીના આધારે સાચો જવાબ આપવા કહે છે.",
+        job: "આ પ્રશ્ન પૂછે છે કે તમને આ નોકરીમાં શા માટે રસ છે. તમારી રુચિ, સાચી કુશળતા અને તમે શું શીખવા માંગો છો તે જણાવો.",
+        strength: "આ પ્રશ્ન તમારી સારી બાબતો અને કુશળતા વિશે પૂછે છે. તમારી સાચી ખૂબીઓ અને નાનું ઉદાહરણ આપો.",
+        weakness: "આ પ્રશ્ન પૂછે છે કે તમે કઈ બાબતમાં સુધારો કરવા માંગો છો. સાચું જણાવો અને સુધારા માટે તમે શું કરો છો તે સમજાવો.",
+        education: "આ પ્રશ્ન તમારા શિક્ષણ વિશે માહિતી માંગે છે. તમારી ડિગ્રી, કોલેજ અને અભ્યાસની વિગતો આપો.",
+        experience: "આ પ્રશ્ન તમારા અગાઉના કામ અથવા અનુભવ વિશે પૂછે છે. તમારી સાચી ભૂમિકા અને જવાબદારીઓ જણાવો.",
+        salary: "આ પ્રશ્ન તમારા પગારની અપેક્ષા વિશે પૂછે છે. યોગ્ય રકમ અથવા રેન્જ જણાવો.",
+        location: "આ પ્રશ્ન તમારા હાલના સ્થાન અથવા કામ કરવાની જગ્યાની માહિતી માંગે છે. સાચી વિગતો આપો.",
+        goals: "આ પ્રશ્ન તમારા ભવિષ્યના લક્ષ્યો વિશે પૂછે છે. તમે શું પ્રાપ્ત કરવા માંગો છો તે સમજાવો.",
+        introduce: "આ પ્રશ્ન તમારો પરિચય આપવા કહે છે. તમારું શિક્ષણ, કુશળતા અને રુચિઓ જણાવો.",
+        emptyAnswer: "કૃપા કરીને પહેલા તમારો જવાબ લખો.",
+        improved: "તમારો જવાબ ગોઠવી દેવામાં આવ્યો છે. ઉપયોગ કરતા પહેલા તપાસો.",
+        copied: "જવાબ કોપી થયો!",
+        copyError: "કૃપા કરીને જવાબ જાતે કોપી કરો.",
+        listening: "સાંભળી રહ્યું છે... હવે બોલો.",
         unsupported: "આ બ્રાઉઝરમાં voice input ઉપલબ્ધ નથી. કૃપા કરીને લખો.",
         error: "અવાજ સમજી શકાયો નથી. ફરી પ્રયાસ કરો અથવા લખો.",
-        answer: "કૃપા કરીને પહેલા તમારો જવાબ લખો.",
-        improved: "તમારો જવાબ તૈયાર છે. ઉપયોગ કરતા પહેલા તપાસો.",
-        copied: "જવાબ કોપી થયો!",
-        copyError: "કૃપા કરીને જવાબ જાતે કોપી કરો."
+        noResult: "કૃપા કરીને પહેલા તમારો જવાબ તૈયાર કરો.",
+        languageName: "ગુજરાતી"
       }
     };
 
-    function currentLanguage() {
-      return translations[document.getElementById("language").value];
+    function getLanguage() {
+      return document.getElementById("language").value;
     }
 
+    function currentLanguage() {
+      return translations[getLanguage()];
+    }
+
+    function setStatus(message) {
+      document.getElementById("status").textContent = message;
+    }
+
+    function updateCounters() {
+      const question = document.getElementById("question").value;
+      const answer = document.getElementById("answer").value;
+
+      document.getElementById("questionCounter").textContent =
+        question.length + " / 500";
+
+      document.getElementById("answerCounter").textContent =
+        answer.length + " / 1500";
+    }
+
+    document.getElementById("question").addEventListener(
+      "input", updateCounters
+    );
+
+    document.getElementById("answer").addEventListener(
+      "input", updateCounters
+    );
+
+    document.getElementById("language").addEventListener(
+      "change", function() {
+        document.getElementById("explanationLanguage").textContent =
+          currentLanguage().languageName;
+        setStatus("Language changed successfully.");
+      }
+    );
+
     function explainQuestion() {
-      const question = document.getElementById("question").value.trim();
+      const question = document.getElementById("question")
+        .value.trim().toLowerCase();
+
+      const language = currentLanguage();
+      let explanation = language.generic;
+
       if (!question) {
-        document.getElementById("explanation").textContent = currentLanguage().empty;
+        document.getElementById("explanation").textContent =
+          language.empty;
         return;
       }
-      document.getElementById("explanation").textContent = currentLanguage().explain;
+
+      if (
+        question.includes("why do you want") ||
+        question.includes("why are you interested") ||
+        question.includes("why this job") ||
+        question.includes("why should we hire")
+      ) {
+        explanation = language.job;
+      } else if (
+        question.includes("strength") ||
+        question.includes("strongest")
+      ) {
+        explanation = language.strength;
+      } else if (
+        question.includes("weakness") ||
+        question.includes("improve yourself")
+      ) {
+        explanation = language.weakness;
+      } else if (
+        question.includes("education") ||
+        question.includes("qualification") ||
+        question.includes("degree")
+      ) {
+        explanation = language.education;
+      } else if (
+        question.includes("experience") ||
+        question.includes("previous work")
+      ) {
+        explanation = language.experience;
+      } else if (
+        question.includes("salary") ||
+        question.includes("expected ctc") ||
+        question.includes("compensation")
+      ) {
+        explanation = language.salary;
+      } else if (
+        question.includes("location") ||
+        question.includes("where do you live")
+      ) {
+        explanation = language.location;
+      } else if (
+        question.includes("goal") ||
+        question.includes("future plan") ||
+        question.includes("career plan")
+      ) {
+        explanation = language.goals;
+      } else if (
+        question.includes("introduce yourself") ||
+        question.includes("tell me about yourself") ||
+        question.includes("about yourself")
+      ) {
+        explanation = language.introduce;
+      }
+
+      document.getElementById("explanation").textContent = explanation;
+      document.getElementById("explanationLanguage").textContent =
+        language.languageName;
+
+      setStatus("Question explained successfully.");
     }
 
     function startVoice() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
       if (!SpeechRecognition) {
-        document.getElementById("status").textContent = currentLanguage().unsupported;
+        setStatus(currentLanguage().unsupported);
         return;
       }
+
       const recognition = new SpeechRecognition();
-      recognition.lang = { en: "en-IN", hi: "hi-IN", gu: "gu-IN" }[
-        document.getElementById("language").value
-      ];
-      recognition.onstart = () => {
-        document.getElementById("status").textContent = currentLanguage().ready;
+
+      const voiceLanguages = {
+        en: "en-IN",
+        hi: "hi-IN",
+        gu: "gu-IN"
       };
-      recognition.onresult = event => {
-        document.getElementById("question").value = event.results[0][0].transcript;
-        document.getElementById("status").textContent = "Voice captured successfully.";
+
+      recognition.lang = voiceLanguages[getLanguage()];
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = function() {
+        setStatus(currentLanguage().listening);
+      };
+
+      recognition.onresult = function(event) {
+        const spokenText = event.results[0][0].transcript;
+
+        document.getElementById("question").value = spokenText;
+        updateCounters();
         explainQuestion();
+
+        setStatus("Voice captured successfully.");
       };
-      recognition.onerror = () => {
-        document.getElementById("status").textContent = currentLanguage().error;
+
+      recognition.onerror = function() {
+        setStatus(currentLanguage().error);
       };
-      recognition.start();
+
+      recognition.onend = function() {
+        // Voice recognition has stopped.
+      };
+
+      try {
+        recognition.start();
+      } catch (error) {
+        setStatus(currentLanguage().error);
+      }
+    }
+
+    function cleanAnswer(answer) {
+      let improved = answer.trim();
+
+      improved = improved.replace(/\s+/g, " ");
+
+      improved = improved.charAt(0).toUpperCase() +
+        improved.slice(1);
+
+      improved = improved.replace(/\bi\b/g, "I");
+
+      improved = improved.replace(/\bi'm\b/gi, "I am");
+
+      improved = improved.replace(/\bi've\b/gi, "I have");
+
+      improved = improved.replace(/\bi'll\b/gi, "I will");
+
+      improved = improved.replace(/\bdont\b/gi, "do not");
+
+      improved = improved.replace(/\bcant\b/gi, "cannot");
+
+      improved = improved.replace(/\bwont\b/gi, "will not");
+
+      improved = improved.replace(/\s+([,.!?])/g, "$1");
+
+      if (!/[.!?]$/.test(improved)) {
+        improved += ".";
+      }
+
+      return improved;
     }
 
     function prepareAnswer() {
-      const answer = document.getElementById("answer").value.trim();
+      const answer = document.getElementById("answer").value;
       const result = document.getElementById("result");
-      if (!answer) {
-        result.textContent = currentLanguage().answer;
+
+      if (!answer.trim()) {
+        result.textContent = currentLanguage().emptyAnswer;
         return;
       }
-      result.textContent = answer.charAt(0).toUpperCase() + answer.slice(1);
-      document.getElementById("status").textContent = currentLanguage().improved;
+
+      const improved = cleanAnswer(answer);
+
+      result.textContent = improved;
+
+      setStatus(currentLanguage().improved);
     }
 
     async function copyAnswer() {
-      const text = document.getElementById("result").textContent;
+      const result = document.getElementById("result");
+      const text = result.textContent.trim();
+
+      if (
+        !text ||
+        text === "Your improved answer will appear here."
+      ) {
+        setStatus(currentLanguage().noResult);
+        return;
+      }
+
       try {
         await navigator.clipboard.writeText(text);
-        document.getElementById("status").textContent = currentLanguage().copied;
+        setStatus(currentLanguage().copied);
       } catch (error) {
-        document.getElementById("status").textContent = currentLanguage().copyError;
+        setStatus(currentLanguage().copyError);
       }
     }
+
+    function resetAnswer() {
+      document.getElementById("answer").value = "";
+
+      document.getElementById("result").textContent =
+        "Your improved answer will appear here.";
+
+      updateCounters();
+
+      setStatus("Answer cleared. You can write a new answer.");
+    }
+
+    updateCounters();
   </script>
+
 </body>
 </html>
